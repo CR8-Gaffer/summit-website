@@ -21,15 +21,36 @@
   if (!form) return;
 
   // referrers.html links here with ?enquiry=referrer — preselect the referrer enquiry type
+  var typeSel = form.querySelector('select[name="enquiry"]');
   try {
     var want = new URLSearchParams(location.search).get('enquiry');
-    var typeSel = form.querySelector('select[name="enquiry"]');
     if (want && typeSel) {
       for (var i = 0; i < typeSel.options.length; i++) {
         if (typeSel.options[i].value.toLowerCase().indexOf(want.toLowerCase()) === 0) { typeSel.selectedIndex = i; break; }
       }
     }
   } catch (e) {}
+
+  // ---- fields that only apply to some enquiries. Without JavaScript every field shows; with it,
+  // a field marked data-for appears only for the enquiry types it names, data-not hides it for the
+  // types it names, and data-multi also shows it when more than one venue is selected.
+  // A hidden field is disabled, so it is neither validated nor sent.
+  var venuesSel = form.querySelector('select[name="venues"]');
+  function syncFields() {
+    var type = typeSel ? typeSel.value : '';
+    var multi = !!venuesSel && venuesSel.value !== '1 venue';
+    Array.prototype.forEach.call(form.querySelectorAll('[data-for], [data-not]'), function (box) {
+      var show;
+      if (box.hasAttribute('data-not')) show = box.getAttribute('data-not').split('|').indexOf(type) === -1;
+      else show = box.getAttribute('data-for').split('|').indexOf(type) !== -1;
+      if (!show && multi && box.hasAttribute('data-multi')) show = true;
+      box.hidden = !show;
+      Array.prototype.forEach.call(box.querySelectorAll('input, select, textarea'), function (el) { el.disabled = !show; });
+    });
+  }
+  if (typeSel) typeSel.addEventListener('change', syncFields);
+  if (venuesSel) venuesSel.addEventListener('change', syncFields);
+  syncFields();
 
   var card   = form.closest('.form-card') || form.parentNode;
   var status = form.querySelector('.form-status');
@@ -159,9 +180,12 @@
     var subj = form.querySelector('input[name="_subject"]');   // the subject line tells the inbox where it came from
     if (subj) subj.value = (form.enquiry && form.enquiry.value ? form.enquiry.value : 'Enquiry') + ' — ' + (form.business && form.business.value ? form.business.value : 'website') + ' [' + tag + (form.state && form.state.value ? ' | ' + form.state.value : '') + ']';
 
+    var filled = new FormData();                               // blank optional fields are left out of the enquiry
+    new FormData(form).forEach(function (v, k) { if (k.charAt(0) === '_' || String(v).trim() !== '') filled.append(k, v); });
+
     fetch(FORM_ENDPOINT, {
       method: 'POST',
-      body: new FormData(form),
+      body: filled,
       headers: { 'Accept': 'application/json' }
     }).then(function (r) {
       if (r.ok) { succeed(); return; }

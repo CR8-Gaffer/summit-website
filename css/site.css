@@ -400,6 +400,8 @@ td.sev-m{color:var(--copper-text);} td.sev-n{color:var(--steel-d);}
 .form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
 .form .field{display:flex;flex-direction:column;gap:.45rem;min-width:0;}
 .form .field.full{grid-column:1 / -1;}
+.form .field[hidden]{display:none;}
+.form label .hint{display:block;}
 .form label{font-family:var(--sans);font-size:.9rem;font-weight:600;color:var(--ink);}
 .form label .req{color:var(--navy);}
 .form input,.form select,.form textarea{width:100%;background:#fff;border:1px solid #7C7B70;border-radius:3px;color:var(--ink);font-family:var(--sans);font-size:1rem;padding:.78em .9em;transition:border-color .25s var(--ease);}
