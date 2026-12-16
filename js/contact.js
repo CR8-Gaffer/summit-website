@@ -13,7 +13,7 @@
   'use strict';
 
   var FORM_ENDPOINT = 'https://formspree.io/f/mqpejkdd';                          // set at launch
-  var CONTACT_EMAIL = 'enquiries@summitam.au';
+  var CONTACT_EMAIL = 'operations@summitam.au';
   var CONTACT_PHONE = '0411 854 283';
   var CONTACT_TEL   = '+61411854283';
 
