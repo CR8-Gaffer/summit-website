@@ -94,7 +94,7 @@
   // ---- inline field errors: a message under the field, aria-invalid, aria-describedby, focus the first
   var MESSAGES = {
     name: 'Enter your name.',
-    business: 'Enter the business or venue name.',
+    business: 'Enter the business or site name.',
     email: 'Enter an email address, like you@business.com.au.',
     state: 'Choose your state or territory.'
   };

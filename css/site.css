@@ -65,7 +65,7 @@ a{color:inherit;text-decoration:none;}
 .tlink:hover .arr,.btn:hover .arr{transform:translateX(3px);}
 
 /* ---- BUTTONS ---- */
-.btn{font-weight:600;font-size:.92rem;letter-spacing:.01em;padding:.95em 1.5em;border-radius:3px;cursor:pointer;transition:transform .3s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease);display:inline-flex;align-items:center;gap:.7em;border:1px solid transparent;font-family:var(--sans);line-height:1.2;}
+.btn{font-weight:600;font-size:.92rem;letter-spacing:.01em;padding:.95em 1.5em;border-radius:10px;cursor:pointer;transition:transform .3s var(--ease),background-color .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease);display:inline-flex;align-items:center;gap:.7em;border:1px solid transparent;font-family:var(--sans);line-height:1.2;}
 .btn-solid{background:var(--navy);color:#fff;position:relative;overflow:hidden;isolation:isolate;}
 .btn-solid::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy-cta);transform:translateX(-100%);transition:transform .55s var(--ease-rev);}
 .btn-solid:hover{transform:translateY(-1px);}
@@ -90,7 +90,7 @@ html.reduced .btn-solid::before{transition:none;}
 .nav .r a.l:hover::after,.nav .r a.l[aria-current]::after{transform:scaleX(1);}
 .nav .tel{font-family:var(--sans);font-size:.88rem;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink);padding:.4em 0;white-space:nowrap;}
 .nav .tel:hover{color:var(--navy);}
-.nav .cta{font-size:.84rem;font-weight:700;color:#fff;background:var(--navy);padding:.72em 1.1em;border-radius:3px;white-space:nowrap;transition:background .3s var(--ease);}
+.nav .cta{font-size:.84rem;font-weight:700;color:#fff;background:var(--navy);padding:.72em 1.1em;border-radius:10px;white-space:nowrap;transition:background .3s var(--ease);}
 .nav .cta:hover{background:var(--navy-cta);}
 .nav .cta .cta-short{display:none;}
 .navtoggle{display:none;position:relative;width:42px;height:42px;margin-right:-9px;flex:0 0 auto;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);}
@@ -115,7 +115,7 @@ html.reduced .btn-solid::before{transition:none;}
 body.no-mcta .mcta,body.cta-inview .mcta{display:none !important;} body.no-mcta{padding-bottom:0 !important;}
 @media(max-width:860px){
   .mcta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(242,241,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--hair);}
-  .mcta a{display:flex;align-items:center;justify-content:center;gap:.5em;padding:.9em .9em;border-radius:3px;font-weight:700;font-size:.9rem;min-width:0;}
+  .mcta a{display:flex;align-items:center;justify-content:center;gap:.5em;padding:.9em .9em;border-radius:10px;font-weight:700;font-size:.9rem;min-width:0;}
   .mcta .call{border:1px solid rgba(31,31,28,.28);color:var(--ink);font-family:var(--sans);font-weight:600;font-size:.82rem;white-space:nowrap;letter-spacing:0;}
   .mcta .book{background:var(--navy);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   body{padding-bottom:72px;}
@@ -578,3 +578,13 @@ html.reduced .hpanel:not(.cur) .vbg,html.nojs .hpanel:not(:first-child) .vbg{bac
 .vs-filt video,.vs-filt.vbg{object-position:60% 50%;background-position:60% 50%;}
 .vs-pw video,.vs-pw.vbg{object-position:55% 60%;background-position:55% 60%;}
 @media(max-width:560px){.hdot{width:24px;} .hdots{gap:4px;} .hcount{margin-right:0;}}
+
+/* Who it is for: every card the same height once the grid has columns */
+@media (min-width:768px){#for .grid{grid-auto-rows:1fr;}}
+
+/* Compliance Program register: drop "Last done" on phones so Item / Next due / Open fit */
+@media (max-width:600px){table.reg-tbl{min-width:0;width:100%;}table.reg-tbl th:nth-child(2),table.reg-tbl td:nth-child(2){display:none;}}
+/* Links inside cards: ink text + arrow so they read as links, not as the olive subtitles */
+.c .tlink{color:var(--ink);border-bottom-color:rgba(91,84,52,.55);}
+.c .tlink::after{content:"\00a0\2192";}
+.c .tlink:hover,.c .tlink:focus-visible{color:var(--navy);border-bottom-color:var(--navy);}
