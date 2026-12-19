@@ -588,3 +588,6 @@ html.reduced .hpanel:not(.cur) .vbg,html.nojs .hpanel:not(:first-child) .vbg{bac
 .c .tlink{color:var(--ink);border-bottom-color:rgba(91,84,52,.55);}
 .c .tlink::after{content:"\00a0\2192";}
 .c .tlink:hover,.c .tlink:focus-visible{color:var(--navy);border-bottom-color:var(--navy);}
+
+/* Text links set inside a sentence flow inline, so the paragraph keeps even line spacing */
+p > a.tlink{display:inline;padding:0;}
